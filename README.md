@@ -2,7 +2,7 @@
 
 ![ci](https://github.com/rajanshxrma/checkride/actions/workflows/ci.yml/badge.svg)
 
-QA automation framework for [aerolane](https://github.com/rajanshxrma/aerolane). The app repo tests its own code; checkride tests the running system from the outside, the way a QA team would — API contracts, browser flows, the deployed Docker stack, and load. A checkride is the exam a pilot has to pass before flying; same idea.
+QA automation framework for [aerolane](https://github.com/rajanshxrma/aerolane). The app repo tests its own code; checkride tests the running system from the outside, the way a QA team would: API contracts, browser flows, the deployed Docker stack, and load. A checkride is the exam a pilot has to pass before flying; same idea.
 
 REST Assured · Selenium (Page Object Model) · JUnit 5 tagged suites · Testcontainers · Gatling · Allure · GitHub Actions
 
@@ -27,26 +27,26 @@ git clone https://github.com/rajanshxrma/checkride && cd checkride
 mvn -Papi test
 ```
 
-Point the suites anywhere with `BASE_URL` (defaults to `http://localhost:8090`, aerolane's default host port). Credentials override via `OFFICER_USER`/`OFFICER_PASSWORD` etc. — see `support/Config.java`.
+Point the suites anywhere with `BASE_URL` (defaults to `http://localhost:8090`, aerolane's default host port). Credentials override via `OFFICER_USER`/`OFFICER_PASSWORD` etc.: see `support/Config.java`.
 
 ## What's being tested and why
 
 ```mermaid
 flowchart TB
-    P["Gatling — performance baseline"]
-    I["Testcontainers — the shipped artifact"]
-    U["Selenium — user journeys"]
-    A["REST Assured — API contract"]
+    P["Gatling: performance baseline"]
+    I["Testcontainers: the shipped artifact"]
+    U["Selenium: user journeys"]
+    A["REST Assured: API contract"]
     A --> U --> I --> P
 ```
 
 The interesting assertions are the negative ones. Anyone can test the happy path; these suites pin down the failure semantics:
 
 - **401 vs 403 are different bugs.** No credentials → 401. Wrong password → 401. Right password, wrong role → 403. `AuthContractTest` fails if the app ever blurs them.
-- **Hiding the button isn't security.** `RbacUiTest` checks the auditor can't *see* "Log inspection" — then types the URL directly and asserts the server says 403 anyway.
-- **Bad input is a 400, never a 500.** Unknown enum values, missing fields, oversized notes, garbage filter params — all must come back as structured validation errors.
+- **Hiding the button isn't security.** `RbacUiTest` checks the auditor can't *see* "Log inspection", then types the URL directly and asserts the server says 403 anyway.
+- **Bad input is a 400, never a 500.** Unknown enum values, missing fields, oversized notes, garbage filter params: all must come back as structured validation errors.
 - **Suites clean up after themselves.** The lane-status test reads the current state, flips it, asserts, and restores it, so order doesn't matter and reruns are safe.
-- **"It got slow" is a red build.** Gatling asserts p95 < 800ms and error rate < 1% — a number, not a vibe.
+- **"It got slow" is a red build.** Gatling asserts p95 < 800ms and error rate < 1%: a number, not a vibe.
 
 ## Reports
 
@@ -71,7 +71,7 @@ The written half of QA lives in [`docs/`](docs/): the [test plan](docs/TESTPLAN.
 
 ```
 src/test/java/com/checkride/
-  support/       Config — env-driven, same tests run local and CI
+  support/       Config: env-driven, same tests run local and CI
   api/           REST Assured suites + base spec builders
   ui/            Selenium suites
   ui/pages/      Page objects (no By selectors inside tests)
