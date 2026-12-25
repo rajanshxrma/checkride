@@ -15,7 +15,7 @@ import java.time.Duration;
 /**
  * Baseline load: 25 users ramping over 30 seconds doing the two hottest reads.
  * Assertions fail the build if p95 goes past 800ms or more than 1% of
- * requests fail — so "it got slow" is a red build, not a vibe.
+ * requests fail — so "it got slow" is a failed run, not a vibe.
  *
  * Run: mvn gatling:test   (report lands in target/gatling)
  */
