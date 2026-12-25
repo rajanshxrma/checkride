@@ -46,7 +46,7 @@ The interesting assertions are the negative ones. Anyone can test the happy path
 - **Hiding the button isn't security.** `RbacUiTest` checks the auditor can't *see* "Log inspection", then types the URL directly and asserts the server says 403 anyway.
 - **Bad input is a 400, never a 500.** Unknown enum values, missing fields, oversized notes, garbage filter params: all must come back as structured validation errors.
 - **Suites clean up after themselves.** The lane-status test reads the current state, flips it, asserts, and restores it, so order doesn't matter and reruns are safe.
-- **"It got slow" is a red build.** Gatling asserts p95 < 800ms and error rate < 1%: a number, not a vibe.
+- **"It got slow" is a failed run.** Gatling asserts p95 < 800ms and error rate < 1%: a number, not a vibe.
 
 ## Reports
 
