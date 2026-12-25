@@ -80,3 +80,5 @@ src/test/java/com/checkride/
 docker/          compose file for the integration suite
 docs/            test plan, UAT checklist, defect template
 ```
+
+Found this useful? A star helps other people find the project.
